@@ -1,0 +1,249 @@
+{
+	"info": {
+		"_postman_id": "3ae6ebbd-8b2c-4436-9839-560ab3fe86fc",
+		"name": "Invoice API",
+		"description": "Colección completa para probar el CRUD de Invoice en Spring Boot.\nUsa variable base_url para cambiar entre ejecución local o en Docker.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23736828"
+	},
+	"item": [
+		{
+			"name": "GET - Listar todas las facturas",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/invoices",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Obtener factura por ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/invoices/{{id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET - Factura inexistente (404)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/invoices/9999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices",
+						"9999"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST - Crear factura",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"invoiceNumber\": \"FAC-001\",\n  \"date\": \"2025-12-01\",\n  \"customerName\": \"Cliente de prueba\",\n  \"totalAmount\": 150.75,\n  \"status\": \"PENDING\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/invoices",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST - Crear factura inválida (sin invoiceNumber)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"date\": \"2025-12-01\",\n  \"customerName\": \"Cliente sin número\",\n  \"totalAmount\": 200.00,\n  \"status\": \"PENDING\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/invoices",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT - Actualizar factura (ID={{id}})",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"invoiceNumber\": \"FAC-001-ACT\",\n  \"date\": \"2025-12-02\",\n  \"customerName\": \"Cliente actualizado\",\n  \"totalAmount\": 300.50,\n  \"status\": \"PAID\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/invoices/{{id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT - Actualizar factura inexistente (404)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"invoiceNumber\": \"FAC-XYZ\",\n  \"date\": \"2025-12-03\",\n  \"customerName\": \"Factura inexistente\",\n  \"totalAmount\": 500.00,\n  \"status\": \"CANCELLED\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/invoices/9999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices",
+						"9999"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE - Eliminar factura (ID={{id}})",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/invoices/{{id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE - Eliminar factura inexistente (404)",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/invoices/9999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invoices",
+						"9999"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "id",
+			"value": "1"
+		}
+	]
+}
